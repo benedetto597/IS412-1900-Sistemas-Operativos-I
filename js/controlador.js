@@ -1,6 +1,9 @@
 //Contador de procesos agregados
 var bloquearAgregar = 0;
 
+//Procesos generados en memoria
+var procesosGenerados = [];
+
 // TDA Procesos
 var Nuevo = new LinkedList();
 var Listo = new LinkedList();
@@ -11,27 +14,14 @@ var Finalizado = new LinkedList();
 document.getElementById('ciclos-usar').value = 0;
 document.getElementById('empezar-simulacion').disabled = true;
 
-//Petición AJAX con la información del proceso 
+//Generación del proceso en memoria
 function GenerarProceso() {
-    let ciclos = {
-        ciclosUsar: document.getElementById('ciclos-usar').value
-    }
-    $.ajax({
-        url: 'php/generarProceso.php',
-        method: 'post',
-        data: JSON.stringify(ciclos),
-        dataType: 'json',
-        success: function (proceso) {
-            MostrarProceso(proceso.Id, proceso.Estado, proceso.Prioridad, proceso.Instrucciones, proceso.Bloqueo, proceso.Evento);
-            //Agregar el nuevo proceso al TDA correspondiente
-            Nuevo.add(proceso, proceso.Prioridad);
-        },
-        error: function (xhr, textStatus, errorMessage) {
-
-            console.log("ERROR " + errorMessage + " " + textStatus + " " + xhr.responseText);
-
-        }
-    });
+    let ciclosUsar = document.getElementById('ciclos-usar').value;
+    let proceso = generarProceso(ciclosUsar, procesosGenerados.length);
+    procesosGenerados.push(proceso);
+    MostrarProceso(proceso.Id, proceso.Estado, proceso.Prioridad, proceso.Instrucciones, proceso.Bloqueo, proceso.Evento);
+    //Agregar el nuevo proceso al TDA correspondiente
+    Nuevo.add(proceso, proceso.Prioridad);
 }
 
 //Validación de input
@@ -43,7 +33,7 @@ function ValidarCiclos() {
         document.getElementById('texto-advertencia').innerHTML = ``;
         GenerarProceso();
         //Bloquear botón si hay 10 procesos agregados
-        if (bloquearAgregar == 9) {
+        if (bloquearAgregar == 10) {
             document.getElementById('agregar-proceso').disabled = true;
         }
         document.getElementById('empezar-simulacion').disabled = false;
@@ -126,7 +116,7 @@ function Simular() {
     function Simulacion() {
         if (Finalizado.length() == bloquearAgregar) {
             document.getElementById('btn-accion').innerHTML = `
-            <button type="button" class="btn btn-primary btn-lg btn-block btn-sm" style="margin: 10px" onclick="FinalizarSimulacion();">Finalizar</button>`;
+            <button type="button" class="btn btn-primary btn-lg btn-block btn-sm" style="margin: 10px 0" onclick="FinalizarSimulacion();">Finalizar</button>`;
             clearInterval(accion);
         } else {
             if (Listo.length() != 0) {
@@ -369,27 +359,14 @@ function ProcesoBloqueado(proceso, id) {
 
 }
 
-//Borrado del archivo JSON, reinicio de botones y listas enlazadas
+//Reinicio de procesos en memoria, botones y listas enlazadas
 function FinalizarSimulacion() {
     document.getElementById('procesos-cards').innerHTML = ``;
     document.getElementById('agregar-proceso').disabled = false;
-
-    $.ajax({
-        url: 'php/borrarProcesos.php',
-        method: 'get',
-        data: '',
-        dataType: 'json',
-        success: function (msj) {
-            console.log(msj);
-        },
-        error: function (xhr, textStatus, errorMessage) {
-            console.log("ERROR " + errorMessage + " " + textStatus + " " + xhr.responseText);
-
-        }
-    });
+    procesosGenerados = [];
     document.getElementById('btn-accion').innerHTML = ``;
     document.getElementById('btn-accion').innerHTML = `
-    <button id="empezar-simulacion" type="button" class="btn btn-primary btn-lg btn-block btn-sm" style="margin: 10px" disabled onclick="EmpezarSimulacion();">Empezar</button>`;
+    <button id="empezar-simulacion" type="button" class="btn btn-primary btn-lg btn-block btn-sm" style="margin: 10px 0" disabled onclick="EmpezarSimulacion();">Empezar</button>`;
     bloquearAgregar = 0;
     ejecutados = [];
     LimpiarListas();
@@ -397,23 +374,23 @@ function FinalizarSimulacion() {
 
 //Borrado de nodos de listas enlazadas
 function LimpiarListas(){
-    for(let i = 0; i<Nuevo.length()+1; i++ ){
+    while (Nuevo.length() > 0) {
         Nuevo.delete();
     }
 
-    for(let i = 0; i<Listo.length()+1; i++ ){
+    while (Listo.length() > 0) {
         Listo.delete();
     }
 
-    for(let i = 0; i<Ejecutando.length()+1; i++ ){
+    while (Ejecutando.length() > 0) {
         Ejecutando.delete();
     }
 
-    for(let i = 0; i<Bloqueado.length()+1; i++ ){
+    while (Bloqueado.length() > 0) {
         Bloqueado.delete();
     }
 
-    for(let i = 0; i<Finalizado.length()+1; i++ ){
+    while (Finalizado.length() > 0) {
         Finalizado.delete();
     }
 }
