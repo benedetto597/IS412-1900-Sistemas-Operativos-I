@@ -140,7 +140,9 @@ IS412-1900-Sistemas-Operativos-I/
 │   └── style.css            # Responsive sidebar layout, state colors, and progress-bar styling
 ├── js/
 │   ├── procesos.js          # Pure client-side PCB generator (browser + Node)
-│   └── controlador.js       # 5-state LinkedList ADTs, scheduler loop, and UI updates
+│   ├── controlador.js       # 5-state LinkedList ADTs, scheduler loop, and UI updates
+│   ├── jquery.min.js        # Legacy vendor file (no longer loaded)
+│   └── bootstrap.min.js     # Legacy vendor file (no longer loaded)
 ├── img/
 │   └── favicon.png          # Page favicon
 ├── tests/
