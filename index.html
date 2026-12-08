@@ -1,13 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
   <title>Gestor de Procesos</title>
-  <meta content="" name="descriptison">
-  <meta content="" name="keywords">
 
   <!-- Favicon -->
   <link href="img/favicon.png" rel="icon">
@@ -36,11 +34,11 @@
         <h3>Procesos</h3>
       </div>
         <div style="margin: 10px">
-        <input type="number" min=40 max=999 class="form-control" style="margin: 10px" placeholder="Ciclos del Procesador a Usar" id="ciclos-usar" name="ciclos"> 
+        <input type="number" min=40 max=999 class="form-control" style="margin: 10px 0" placeholder="Ciclos del Procesador a Usar" id="ciclos-usar" name="ciclos"> 
         <div id="texto-advertencia"></div>
-        <button id="agregar-proceso" type="button" class="btn btn-primary btn-lg btn-block btn-sm" style="margin: 10px" onclick="ValidarCiclos();">Agregar Proceso</button>
+        <button id="agregar-proceso" type="button" class="btn btn-primary btn-lg btn-block btn-sm" style="margin: 10px 0" onclick="ValidarCiclos();">Agregar Proceso</button>
         <div id="btn-accion">
-          <button id="empezar-simulacion" type="button" class="btn btn-primary btn-lg btn-block btn-sm" style="margin: 10px" disabled onclick="EmpezarSimulacion();">Empezar</button>
+          <button id="empezar-simulacion" type="button" class="btn btn-primary btn-lg btn-block btn-sm" style="margin: 10px 0" disabled onclick="EmpezarSimulacion();">Empezar</button>
         </div>
         <div id="countdown"></div>
         </div>
@@ -67,7 +65,7 @@
         </div>
 
           <div class="container ">
-              <div id="procesos-cards" class="row row-cols-4">
+              <div id="procesos-cards" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4">
                 
               </div>
             </div>
@@ -79,45 +77,12 @@
     <div class="container  animated bounceInLeft">
       <div>
          <strong>UNAH</strong> Sistemas Operativos I <strong>IS-412</strong>
-         <br>Ingeniero Julio Cesar Sandoval
-         <br>Grupo N5
-         <table class="table table-sm text-white">
-          <thead>
-            <tr>
-              <th scope="col">#</th>
-              <th scope="col">Nombre</th>
-              <th scope="col"># Cuenta</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">1</th>
-              <td>Edgar Benedetto</td>
-              <td>20171033802</td>
-            </tr>
-            <tr>
-              <th scope="row">2</th>
-              <td>Emerson Ochoa</td>
-              <td>20151003025</td>
-            </tr>
-            <tr>
-              <th scope="row">3</th>
-              <td>Odin Juarez</td>
-              <td>20141001408</td>
-            </tr>
-            <tr>
-              <th scope="row">4</th>
-              <td>Wendys Ramirez</td>
-              <td>20141010094 </td>
-            </tr>
-          </tbody>
-        </table>
+         <br>Edgar Benedetto y equipo · Grupo N5
       </div>  
     </div>
   </footer>
 
-  <script src="js/jquery.min.js"></script>
-  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/procesos.js"></script>
   <script src="js/controlador.js"></script>
 
 </body>
