@@ -7,7 +7,7 @@
 
 🔗 **Live demo:** https://is412-process-scheduler.vercel.app
 
-![Process scheduler simulator with three finished processes](docs/assets/demo.jpg)
+![Process scheduler simulator running three processes](docs/assets/demo.jpg)
 
 A 100% static, browser-based operating system process scheduler that simulates the **five-state process lifecycle** (`New`, `Ready`, `Running`, `Blocked`, `Terminated`) using priority-ordered linked-list queues, a fixed 5-cycle CPU quantum, and priority demotion to prevent starvation. Process Control Blocks (PCBs) are generated and tracked entirely in memory while the browser animates live state transitions across process cards, with no backend or build step required.
 
