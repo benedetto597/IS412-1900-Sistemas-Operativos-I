@@ -3,88 +3,83 @@
 
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Gestor de Procesos</title>
+  <title>Simulador de procesos</title>
 
-  <!-- Favicon -->
   <link href="img/favicon.png" rel="icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Boostrap -->
-  <link href="css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Estilos CSS Personalizados -->
+  <link href="css/demo-kit.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
-
-  <!-- Animación para la entradad de las cartas -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.2/animate.min.css">
-
 </head>
 
 <body>
-
-  <!-- ======= Header ======= -->
-  <header id="header">
-    <div class="d-flex flex-column animated bounceInLeft">
-
-      <div class="text-muted">
-        <h3>Procesos</h3>
+  <header class="dk-plate">
+    <div class="dk-wrap">
+      <div class="dk-plate__top">
+        <a class="dk-plate__owner" href="https://github.com/benedetto597">Portafolio de Edgar Benedetto</a>
+        <a class="dk-plate__source" href="https://github.com/benedetto597/IS412-1900-Sistemas-Operativos-I">Ver código en GitHub</a>
       </div>
-        <div style="margin: 10px">
-        <input type="number" min=40 max=999 class="form-control" style="margin: 10px 0" placeholder="Ciclos del Procesador a Usar" id="ciclos-usar" name="ciclos"> 
-        <div id="texto-advertencia"></div>
-        <button id="agregar-proceso" type="button" class="btn btn-primary btn-lg btn-block btn-sm" style="margin: 10px 0" onclick="ValidarCiclos();">Agregar Proceso</button>
-        <div id="btn-accion">
-          <button id="empezar-simulacion" type="button" class="btn btn-primary btn-lg btn-block btn-sm" style="margin: 10px 0" disabled onclick="EmpezarSimulacion();">Empezar</button>
+      <div class="dk-plate__grid">
+        <div>
+          <h1 class="dk-plate__name">Simulador de procesos</h1>
+          <p class="dk-plate__summary">Simula cómo un sistema operativo planifica procesos: cada uno pasa por nuevo, listo, ejecutando, bloqueado y finalizado según su prioridad y los ciclos de CPU que pidas.</p>
         </div>
-        <div id="countdown"></div>
-        </div>
-
-        <div class="text-muted">
-          <h3>Color del Estados</h3>
-          <ul >
-            <li> <button type="button" class="btn btn-light " style="margin: 10px" ></button> <span >Nuevo</span></li>
-            <li> <button type="button" class="btn btn-warning" style="margin: 10px"></button> <span>Listo</span></li>
-            <li> <button type="button" class="btn btn-success" style="margin: 10px"></button> <span>Ejecutando</span></li>
-            <li> <button type="button" class="btn btn-danger" style="margin: 10px"></button> <span>Bloqueado</span></li>
-            <li> <button type="button" class="btn btn-dark" style="margin: 10px"></button> <span>Finalizado</span></li>
-          </ul>
-        </div>
+        <dl class="dk-plate__specs">
+          <dt>Stack</dt>
+          <dd class="dk-chips"><span class="dk-chip">JavaScript</span><span class="dk-chip">HTML</span><span class="dk-chip">CSS</span></dd>
+          <dt>Curso</dt>
+          <dd>UNAH, Sistemas Operativos I (IS-412), 2020</dd>
+          <dt>Fuente</dt>
+          <dd><a href="https://github.com/benedetto597/IS412-1900-Sistemas-Operativos-I">benedetto597/IS412-1900-Sistemas-Operativos-I</a></dd>
+        </dl>
+      </div>
     </div>
-  </header><!-- End Header -->
+  </header>
 
-  <main id="main">
-    <!-- ======= Procesos ======= -->
-    <section id="Procesos">
-      <div class="container">
-        <div class="section-title animated bounceInDown">
-          <h2>Simulador de Gestor de Procesos</h2>
+  <main id="main" class="dk-wrap sim-layout">
+    <aside id="header" class="dk-panel sim-controls" aria-label="Controles de simulación">
+      <h2 class="sim-panel-title">Controles</h2>
+
+      <div class="sim-controls__form">
+        <div class="dk-field">
+          <label for="ciclos-usar">Ciclos de CPU (40–999)</label>
+          <input type="number" min="40" max="999" class="dk-input dk-num" placeholder="Ej. 120" id="ciclos-usar" name="ciclos">
         </div>
 
-          <div class="container ">
-              <div id="procesos-cards" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4">
-                
-              </div>
-            </div>
+        <div id="texto-advertencia" class="sim-warning" role="alert" aria-live="polite"></div>
+
+        <div class="sim-actions">
+          <button id="agregar-proceso" type="button" class="dk-btn sim-btn-full" onclick="ValidarCiclos();">Agregar proceso</button>
+          <div id="btn-accion">
+            <button id="empezar-simulacion" type="button" class="dk-btn dk-btn--primary sim-btn-full" disabled onclick="EmpezarSimulacion();">Empezar</button>
           </div>
-    </section>
-  </main><!-- End #main -->
+        </div>
 
-   <footer id="footer">
-    <div class="container  animated bounceInLeft">
-      <div>
-         <strong>UNAH</strong> Sistemas Operativos I <strong>IS-412</strong>
-         <br>Edgar Benedetto y equipo · Grupo N5
-      </div>  
-    </div>
-  </footer>
+        <div id="countdown" class="sim-countdown dk-muted dk-num"></div>
+      </div>
+
+      <div class="sim-legend">
+        <h3 class="sim-legend__title">Estados</h3>
+        <ul class="sim-legend__list">
+          <li class="sim-legend__item"><span class="sim-swatch sim-swatch--nuevo" aria-hidden="true"></span><span>Nuevo</span></li>
+          <li class="sim-legend__item"><span class="sim-swatch sim-swatch--listo" aria-hidden="true"></span><span>Listo</span></li>
+          <li class="sim-legend__item"><span class="sim-swatch sim-swatch--ejecutando" aria-hidden="true"></span><span>Ejecutando</span></li>
+          <li class="sim-legend__item"><span class="sim-swatch sim-swatch--bloqueado" aria-hidden="true"></span><span>Bloqueado</span></li>
+          <li class="sim-legend__item"><span class="sim-swatch sim-swatch--finalizado" aria-hidden="true"></span><span>Finalizado</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section id="Procesos" class="sim-stage" aria-labelledby="procesos-heading">
+      <h2 id="procesos-heading" class="sim-stage__title">Procesos</h2>
+      <div id="procesos-cards" class="sim-cards"></div>
+    </section>
+  </main>
+
+  <footer id="footer" class="dk-footer"><div class="dk-wrap">UNAH, Sistemas Operativos I (IS-412). Edgar Benedetto y equipo, grupo N5.</div></footer>
 
   <script src="js/procesos.js"></script>
   <script src="js/controlador.js"></script>
-
 </body>
 
 </html>
