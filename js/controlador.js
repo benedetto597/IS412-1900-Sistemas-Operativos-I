@@ -28,7 +28,7 @@ function GenerarProceso() {
 function ValidarCiclos() {
     let valor = document.getElementById('ciclos-usar').value;
     if (valor <= 40 || valor > 999) {
-        document.getElementById('texto-advertencia').innerHTML = `<h6>Introduzca un valor mayor a 40 y menor que 999</h6>`;
+        document.getElementById('texto-advertencia').innerHTML = `<p class="sim-warning-msg">Introduzca un valor mayor a 40 y menor que 999.</p>`;
     } else {
         document.getElementById('texto-advertencia').innerHTML = ``;
         GenerarProceso();
@@ -48,26 +48,27 @@ function MostrarProceso(id, estado, prioridad, instrucciones, bloqueo, evento) {
         eventoBloqueo = "E/S";
     }
     if (evento == 2) {
-        eventoBloqueo = "Disco Duro";
+        eventoBloqueo = "Disco duro";
     }
 
     document.getElementById('procesos-cards').innerHTML +=
-        `<div class="col">
-        <div class="card bg-white my-2" id="proceso-${bloquearAgregar + 1}">
-            <div class="card-header ml-auto mr-auto bg-transparent"><h4 class="bg-transparent" id="proceso-${bloquearAgregar + 1}-estado">Nuevo</h4>
-            <div id="myProgress-${bloquearAgregar + 1}" class="bg-transparent">
-            <div id="myBar-${bloquearAgregar + 1}" class="bg-transparent"></div>
-            </div></div>
-            <div class="card-body bg-white ">
-            <li> Id:<h6 id="id-${bloquearAgregar + 1}">${id}</h6></li>
-            <li> Estado:<h6 id="estado-${bloquearAgregar + 1}">${estado}</h6></li>
-            <li> Prioridad:<h6 id="prioridad-${bloquearAgregar + 1}">${prioridad}</h6></li>
-            <li> Instrucciones:<h6>${instrucciones}</h6></li>
-            <li> Instrucción de Bloqueo:<h6>${bloqueo}</h6></li>
-            <li> Evento:<h6>${eventoBloqueo}</h6></li>
+        `<article class="proc-card bg-white" id="proceso-${bloquearAgregar + 1}">
+            <div class="proc-card__head">
+                <span class="proc-card__index dk-num">Proceso ${bloquearAgregar + 1}</span>
+                <span class="proc-card__state" id="proceso-${bloquearAgregar + 1}-estado">Nuevo</span>
             </div>
-        </div>
-    </div>
+            <div id="myProgress-${bloquearAgregar + 1}" class="dk-meter proc-meter bg-transparent">
+                <div id="myBar-${bloquearAgregar + 1}" class="proc-meter__bar bg-transparent"></div>
+            </div>
+            <dl class="proc-card__meta">
+                <div class="proc-card__row"><dt>ID</dt><dd class="dk-num" id="id-${bloquearAgregar + 1}">${id}</dd></div>
+                <div class="proc-card__row"><dt>Estado</dt><dd class="dk-num" id="estado-${bloquearAgregar + 1}">${estado}</dd></div>
+                <div class="proc-card__row"><dt>Prioridad</dt><dd class="dk-num" id="prioridad-${bloquearAgregar + 1}">${prioridad}</dd></div>
+                <div class="proc-card__row"><dt>Instrucciones</dt><dd class="dk-num">${instrucciones}</dd></div>
+                <div class="proc-card__row"><dt>Instrucción de bloqueo</dt><dd class="dk-num">${bloqueo}</dd></div>
+                <div class="proc-card__row"><dt>Evento</dt><dd>${eventoBloqueo}</dd></div>
+            </dl>
+        </article>
     `
     bloquearAgregar++;
 
@@ -116,7 +117,7 @@ function Simular() {
     function Simulacion() {
         if (Finalizado.length() == bloquearAgregar) {
             document.getElementById('btn-accion').innerHTML = `
-            <button type="button" class="btn btn-primary btn-lg btn-block btn-sm" style="margin: 10px 0" onclick="FinalizarSimulacion();">Finalizar</button>`;
+            <button type="button" class="dk-btn dk-btn--primary sim-btn-full" onclick="FinalizarSimulacion();">Finalizar</button>`;
             clearInterval(accion);
         } else {
             if (Listo.length() != 0) {
@@ -366,7 +367,7 @@ function FinalizarSimulacion() {
     procesosGenerados = [];
     document.getElementById('btn-accion').innerHTML = ``;
     document.getElementById('btn-accion').innerHTML = `
-    <button id="empezar-simulacion" type="button" class="btn btn-primary btn-lg btn-block btn-sm" style="margin: 10px 0" disabled onclick="EmpezarSimulacion();">Empezar</button>`;
+    <button id="empezar-simulacion" type="button" class="dk-btn dk-btn--primary sim-btn-full" disabled onclick="EmpezarSimulacion();">Empezar</button>`;
     bloquearAgregar = 0;
     ejecutados = [];
     LimpiarListas();

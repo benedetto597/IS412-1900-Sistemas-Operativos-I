@@ -1,320 +1,312 @@
+:root {
+  --accent: #4B4FC2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #9A9DF5;
+  }
+}
+
 body {
-  font-family: "Open Sans", sans-serif;
-  color: #272829;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-#myProgress-1, #myProgress-2, #myProgress-3, #myProgress-4, #myProgress-5, #myProgress-6, #myProgress-7, #myProgress-8, #myProgress-9, #myProgress-10{
+/* ---------- layout ---------- */
+.sim-layout {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 32px;
+}
+
+@media (max-width: 760px) {
+  .sim-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+  }
+}
+
+/* ---------- controls panel ---------- */
+.sim-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+@media (min-width: 761px) {
+  .sim-controls {
+    position: sticky;
+    top: 20px;
+  }
+}
+
+.sim-panel-title {
+  font-size: 1.125rem;
+  margin: 0;
+}
+
+.sim-controls__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sim-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sim-btn-full {
   width: 100%;
-  position: relative;
-  background-color: #ddd;
 }
 
-h6{
-  display:inline;
-}
-
-#myBar-1, #myBar-2, #myBar-3, #myBar-4, #myBar-5, #myBar-6, #myBar-7,#myBar-8,#myBar-9,#myBar-10 {
-  background-color: #4CAF50;
-  width: 10px;
-  height: 30px;
-  position: relative;
-}
-
-a {
-  color: #149ddd;
-}
-
-a:hover {
-  color: #37b3ed;
-  text-decoration: none;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: "Raleway", sans-serif;
-}
-
-.Nuevo{
-  background-color: #f8f9fa;
-   color: #212529;
-}
-
-.Listo {
-  background-color: #ffc107 !important;
-  color: #212529 !important;
-}
-
-.Ejecutando {
-  background-color: #28a745;
-  color: #fff;
-}
-
-.Bloqueado {
-  background-color: #dc3545; 
-  color: #fff;
-}
-
-.Finalizado {
-  background-color: #343a40;
-  color: #fff;
-}
-
-/*--------------------------------------------------------------
-# Back to top button
---------------------------------------------------------------*/
-.back-to-top {
-  position: fixed;
+.sim-warning:empty {
   display: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50px;
-  right: 15px;
-  bottom: 15px;
-  background: #149ddd;
-  color: #fff;
-  transition: display 0.5s ease-in-out;
-  z-index: 99999;
 }
 
-.back-to-top i {
-  font-size: 24px;
-  position: absolute;
-  top: 7px;
-  left: 8px;
-}
-
-.back-to-top:hover {
-  color: #fff;
-  background: #2eafec;
-  transition: background 0.2s ease-in-out;
-}
-
-/*--------------------------------------------------------------
-# Header
---------------------------------------------------------------*/
-#header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  width: 300px;
-  transition: all ease-in-out 0.5s;
-  z-index: 9999;
-  transition: all 0.5s;
-  padding: 0 15px 80px;
-  background: #040b14;
-  overflow-y: auto;
-}
-
-#header .profile img {
-  margin: 15px auto;
-  display: block;
-  width: 120px;
-  border: 8px solid #2c2f3f;
-}
-
-#header .profile h1 {
-  font-size: 24px;
+.sim-warning-msg {
   margin: 0;
-  padding: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-control);
+  font-size: .875rem;
+  line-height: 1.4;
+  color: var(--error);
+  background: color-mix(in srgb, var(--error) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--error) 35%, var(--rule));
+}
+
+.sim-countdown:empty {
+  display: none;
+}
+
+.sim-countdown {
+  font-size: .875rem;
+}
+
+/* ---------- state legend ---------- */
+.sim-legend {
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.sim-legend__title {
+  font-size: .9375rem;
   font-weight: 600;
-  -moz-text-align-last: center;
-  text-align-last: center;
-  font-family: "Poppins", sans-serif;
+  margin: 0 0 10px;
+  color: var(--ink);
 }
 
-#header .profile h1 a, #header .profile h1 a:hover {
-  color: #fff;
-  text-decoration: none;
-}
-
-#header .profile .social-links a {
-  font-size: 18px;
-  display: inline-block;
-  background: #212431;
-  color: #fff;
-  line-height: 1;
-  padding: 8px 0;
-  margin-right: 4px;
-  border-radius: 50%;
-  text-align: center;
-  width: 36px;
-  height: 36px;
-  transition: 0.3s;
-}
-
-#header a:hover {
-  background: #149ddd;
-  color: #fff;
-  text-decoration: none;
-}
-
-#main {
-  margin-left: 300px;
-}
-
-@media (max-width: 1199px) {
-  #header {
-    position: static;
-    width: auto;
-    height: auto;
-    left: 0;
-    bottom: auto;
-    padding: 15px;
-  }
-  #main {
-    margin-left: 0;
-  }
-  section {
-    padding: 30px 0;
-  }
-}
-
-/*--------------------------------------------------------------
-# Navigation Menu
---------------------------------------------------------------*/
-/* Desktop Navigation */
-.nav-menu {
-  padding-top: 30px;
-}
-
-.nav-menu * {
+.sim-legend__list {
+  list-style: none;
   margin: 0;
   padding: 0;
-  list-style: none;
+  display: grid;
+  gap: 8px;
 }
 
-.nav-menu > ul > li {
-  position: relative;
-  white-space: nowrap;
-}
-
-.nav-menu a {
+.sim-legend__item {
   display: flex;
   align-items: center;
-  color: #a8a9b4;
-  padding: 12px 15px;
-  margin-bottom: 8px;
-  transition: 0.3s;
-  font-size: 15px;
+  gap: 10px;
+  font-size: .9375rem;
+  color: var(--ink);
 }
 
-.nav-menu a i {
-  font-size: 24px;
-  padding-right: 8px;
-  color: #6f7180;
+.sim-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex: none;
 }
 
-.nav-menu a:hover, .nav-menu .active > a, .nav-menu li:hover > a {
-  text-decoration: none;
-  color: #fff;
+.sim-swatch--nuevo {
+  background: var(--graphite);
 }
 
-.nav-menu a:hover i, .nav-menu .active > a i, .nav-menu li:hover > a i {
-  color: #149ddd;
+.sim-swatch--listo {
+  background: var(--warn);
 }
 
-/* Mobile Navigation */
-.mobile-nav-toggle {
-  position: fixed;
-  right: 15px;
-  top: 15px;
-  z-index: 9998;
-  border: 0;
-  background: none;
-  font-size: 24px;
-  transition: all 0.4s;
-  outline: none !important;
-  line-height: 1;
-  cursor: pointer;
-  text-align: right;
+.sim-swatch--ejecutando {
+  background: var(--ok);
 }
 
-.mobile-nav-toggle i {
-  color: #149ddd;
+.sim-swatch--bloqueado {
+  background: var(--error);
 }
 
-.mobile-nav-active {
-  overflow: hidden;
+.sim-swatch--finalizado {
+  background: color-mix(in srgb, var(--ink) 48%, var(--surface));
 }
 
-.mobile-nav-active #header {
-  left: 0;
+/* ---------- process cards stage ---------- */
+.sim-stage {
+  min-width: 0;
 }
 
-.mobile-nav-active .mobile-nav-toggle i {
-  color: #fff;
+.sim-stage__title {
+  font-size: 1.25rem;
+  margin: 0 0 16px;
 }
 
-/*--------------------------------------------------------------
-# Sections General
---------------------------------------------------------------*/
-section {
-  padding: 60px 0;
-  overflow: hidden;
+.sim-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
 }
 
-.section-bg {
-  background: #f5f8fd;
-}
-
-.section-title {
-  padding-bottom: 30px;
-}
-
-.section-title h2 {
-  font-size: 32px;
-  font-weight: bold;
-  margin-bottom: 20px;
-  padding-bottom: 20px;
-  position: relative;
-  color: #173b6c;
-}
-
-.section-title h2::after {
-  content: '';
-  position: absolute;
+#procesos-cards:empty::before {
+  content: "Agrega procesos con el panel de la izquierda y pulsa Empezar.";
+  grid-column: 1 / -1;
   display: block;
-  width: 50px;
-  height: 3px;
-  background: #149ddd;
-  bottom: 0;
-  left: 0;
-}
-
-.section-title p {
-  margin-bottom: 0;
-}
-
-/*--------------------------------------------------------------
-# Footer
---------------------------------------------------------------*/
-#footer {
-  padding: 15px;
-  color: #f4f6fd;
-  font-size: 14px;
-  position: fixed;
-  left: 0;
-  bottom: 0;
-  width: 300px;
-  z-index: 9999;
-  background: #040b14;
-}
-
-#footer {
+  padding: 36px 24px;
   text-align: center;
+  color: var(--graphite);
+  background: var(--surface);
+  border: 1px dashed var(--rule);
+  border-radius: var(--radius-panel);
+  font-size: .9375rem;
 }
 
-#footer{
-  padding-top: 5px;
-  text-align: center;
-  font-size: 13px;
-  color: #eaebf0;
+/* ---------- individual process card ---------- */
+#procesos-cards .proc-card {
+  --state-color: var(--graphite);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--state-color);
+  border-radius: var(--radius-panel);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  transition: border-color .15s, background-color .15s, opacity .15s;
 }
 
-@media (max-width: 1199px) {
-  #footer {
-    position: static;
-    width: auto;
-    padding: 15px;
-  }
+.proc-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.proc-card__index {
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--graphite);
+}
+
+.proc-card__state {
+  display: inline-flex;
+  align-items: center;
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 1px 8px;
+  border-radius: 4px;
+  color: var(--state-color);
+  background: color-mix(in srgb, var(--state-color) 14%, transparent);
+}
+
+/* State overrides driven by controlador.js classes */
+#procesos-cards .bg-white {
+  --state-color: var(--graphite);
+  background: var(--surface);
+}
+
+#procesos-cards .bg-warning {
+  --state-color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 6%, var(--surface));
+}
+
+#procesos-cards .bg-success {
+  --state-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 7%, var(--surface));
+}
+
+#procesos-cards .bg-danger {
+  --state-color: var(--error);
+  background: color-mix(in srgb, var(--error) 6%, var(--surface));
+}
+
+#procesos-cards .bg-dark {
+  --state-color: color-mix(in srgb, var(--ink) 48%, var(--surface));
+  background: color-mix(in srgb, var(--ink) 4%, var(--surface));
+}
+
+#procesos-cards .bg-dark .proc-card__state {
+  color: color-mix(in srgb, var(--ink) 72%, var(--surface));
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+#procesos-cards .bg-dark .proc-card__row dd {
+  color: var(--graphite);
+}
+
+/* Progress bar styled like .dk-meter */
+#procesos-cards .proc-meter {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--rule) 70%, transparent);
+  overflow: hidden;
+}
+
+#procesos-cards .proc-meter.bg-transparent {
+  background: color-mix(in srgb, var(--rule) 45%, transparent);
+}
+
+#procesos-cards .proc-meter__bar {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  border-radius: inherit;
+}
+
+#procesos-cards .proc-meter__bar.bg-transparent {
+  background: transparent;
+}
+
+/* Card metadata rows */
+.proc-card__meta {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  font-size: .875rem;
+}
+
+.proc-card__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid color-mix(in srgb, var(--rule) 60%, transparent);
+}
+
+.proc-card__row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.proc-card__row dt {
+  color: var(--graphite);
+  font-weight: 400;
+}
+
+.proc-card__row dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
 }
