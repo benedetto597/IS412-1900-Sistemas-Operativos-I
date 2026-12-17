@@ -1,0 +1,24 @@
+{
+ "index.html": {
+  "tokens": [
+   "<script src=\"js/controlador.js\">",
+   "<script src=\"js/procesos.js\">",
+   "id=\"Procesos\"",
+   "id=\"agregar-proceso\"",
+   "id=\"btn-accion\"",
+   "id=\"ciclos-usar\"",
+   "id=\"countdown\"",
+   "id=\"empezar-simulacion\"",
+   "id=\"footer\"",
+   "id=\"header\"",
+   "id=\"main\"",
+   "id=\"procesos-cards\"",
+   "id=\"texto-advertencia\"",
+   "name=\"ciclos\"",
+   "name=\"viewport\"",
+   "onclick=\"EmpezarSimulacion();\"",
+   "onclick=\"ValidarCiclos();\""
+  ],
+  "inline_scripts": []
+ }
+}
