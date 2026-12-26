@@ -28,7 +28,7 @@ function GenerarProceso() {
 function ValidarCiclos() {
     let valor = document.getElementById('ciclos-usar').value;
     if (valor <= 40 || valor > 999) {
-        document.getElementById('texto-advertencia').innerHTML = `<p class="sim-warning-msg">Introduzca un valor mayor a 40 y menor que 999.</p>`;
+        document.getElementById('texto-advertencia').innerHTML = `<p class="sim-warning-msg">Introduzca un valor entre 41 y 999.</p>`;
     } else {
         document.getElementById('texto-advertencia').innerHTML = ``;
         GenerarProceso();
