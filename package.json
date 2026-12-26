@@ -1,0 +1,7 @@
+{
+  "name": "is412-process-scheduler",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,2 +1,4 @@
 tests
 .vscode
+package.json
+.github
