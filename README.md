@@ -127,6 +127,8 @@ npx serve .
 
 Alternatively, open `index.html` directly in your browser — no build step or backend server is required.
 
+Run the tests (Node 24, nothing to install): `npm test`.
+
 ### Usage
 
 1. Open the local URL printed by `npx serve .` (or open `index.html` directly) in your browser.
@@ -152,7 +154,7 @@ IS412-1900-Sistemas-Operativos-I/
 │   └── favicon.png          # Page favicon
 ├── tests/
 │   └── procesos.test.cjs    # Automated tests for PCB generation and static integrity
-├── .vercelignore            # Excludes tests and editor config from static deploys
+├── .vercelignore            # Excludes tests, editor, CI and npm config from static deploys
 └── LICENSE                  # MIT license
 ```
 
